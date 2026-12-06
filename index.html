@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Vercel Deployment Check</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; color: #eef2ff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #26366e 0, transparent 35%),
+                  radial-gradient(circle at 85% 85%, #164e63 0, transparent 35%), #0b1020;
+    }
+    main {
+      width: min(100%, 620px); padding: 36px; border: 1px solid #34415f;
+      border-radius: 24px; background: rgba(17, 25, 48, .88);
+      box-shadow: 0 24px 80px #0008;
+    }
+    .tag { display: inline-flex; gap: 8px; align-items: center; color: #a5f3fc;
+      background: #164e6338; border: 1px solid #155e75; border-radius: 999px;
+      padding: 7px 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; }
+    h1 { margin: 22px 0 10px; font-size: clamp(30px, 6vw, 44px); letter-spacing: -.04em; }
+    p { color: #aab6d1; line-height: 1.65; }
+    .status { display: flex; align-items: center; gap: 14px; margin: 28px 0;
+      padding: 18px; border: 1px solid #285b50; border-radius: 16px; background: #064e3b30; }
+    .check { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+      background: #065f46; color: #a7f3d0; font-size: 23px; }
+    .status strong { display: block; margin-bottom: 4px; }
+    .status small { color: #9bb7b0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .item { padding: 15px; border: 1px solid #303d5b; border-radius: 14px; background: #ffffff08; }
+    .item span { display: block; color: #91a0bf; font-size: 12px; margin-bottom: 7px; }
+    .item b { font-size: 14px; overflow-wrap: anywhere; }
+    button { margin-top: 22px; border: 0; border-radius: 12px; padding: 12px 17px;
+      color: #08111f; background: #a5f3fc; font-weight: 800; cursor: pointer; }
+    button:hover { background: #cffafe; transform: translateY(-1px); }
+    footer { margin-top: 25px; color: #71809f; font-size: 12px; }
+    @media (max-width: 480px) { main { padding: 24px; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag"><span class="dot"></span> DEPLOYMENT TEST</div>
+    <h1>It works. 🎉</h1>
+    <p>Your website has loaded successfully. If you can see this page at your Vercel URL, your basic deployment is working.</p>
+
+    <section class="status" aria-live="polite">
+      <div class="check">✓</div>
+      <div>
+        <strong>Deployment successful</strong>
+        <small>Static site is being served by your hosting provider.</small>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="item"><span>Current time</span><b id="time">Loading…</b></div>
+      <div class="item"><span>Browser</span><b id="browser">Detecting…</b></div>
+      <div class="item"><span>Page status</span><b id="page-status">Checking…</b></div>
+      <div class="item"><span>Deployment test</span><b>Passed</b></div>
+    </div>
+
+    <button type="button" onclick="location.reload()">Refresh test</button>
+    <footer>Vercel Deployment Check · A tiny test project</footer>
+  </main>
+  <script>
+    const time = document.getElementById("time");
+    const browser = document.getElementById("browser");
+    const pageStatus = document.getElementById("page-status");
+    function updateTime() {
+      time.textContent = new Date().toLocaleString();
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+    browser.textContent = navigator.userAgent.includes("Chrome") ? "Chrome-based" :
+      navigator.userAgent.includes("Firefox") ? "Firefox" :
+      navigator.userAgent.includes("Safari") ? "Safari" : "Browser detected";
+    pageStatus.textContent = document.readyState === "complete" ? "Loaded (200)" : "Loading";
+    window.addEventListener("load", () => pageStatus.textContent = "Loaded (200)");
+  </script>
+</body>
+</html>
